@@ -3,13 +3,14 @@ CMD        := ./cmd/api
 MIGRATIONS := migrations
 MODULE     := github.com/fairyhunter13/community-waste-collection-system
 DB_URL     ?= $(DATABASE_URL)
+OKF_VALIDATE ?= $(HOME)/git/github.com/open-knowledge-format/open-knowledge-format/skills/okf-generate/scripts/validate.py
 BASE_URL   ?= http://localhost:8080
 LDFLAGS    := -w -s
 
 .DEFAULT_GOAL := help
 
 .PHONY: help all run build clean \
-        lint lint-knowledge lint-knowledge-strict fmt vet mocks \
+        lint lint-knowledge fmt vet mocks \
         test test-unit test-integration test-e2e bench perf coverage \
         load load-average \
         dashboards-lint dashboards-int dashboards-e2e dashboards-playwright \
@@ -46,17 +47,8 @@ clean:
 lint:
 	golangci-lint run ./...
 
-## lint-knowledge: conformance-check the OKF bundle (installs the pinned checker if absent)
 lint-knowledge:
-	@command -v okfrules >/dev/null 2>&1 || \
-	    go install github.com/fairyhunter13/okf/cmd/okfrules@v0.6.1
-	okfrules check knowledge
-
-## lint-knowledge-strict: the -Werror form; advisory while the bundle is still growing
-lint-knowledge-strict:
-	@command -v okfrules >/dev/null 2>&1 || \
-	    go install github.com/fairyhunter13/okf/cmd/okfrules@v0.6.1
-	okfrules check -Werror knowledge
+	python3 $(OKF_VALIDATE) knowledge --strict
 
 ## fmt: run goimports
 fmt:

@@ -1,6 +1,6 @@
 ---
 type: Constraint
-resource: .github/workflows/ci.yml
+resource: ../../.github/workflows/ci.yml
 title: The coverage gate reads the unit profile alone, because two profiles cannot be concatenated
 description: "A profile starts with a mode: header, so cat of two files gives go tool cover two headers and it fails. The failure is silent inside a pipeline, TOTAL comes out empty, and the awk comparison then errors or passes on nothing."
 tags: [coverage, ci, gate, makefile]

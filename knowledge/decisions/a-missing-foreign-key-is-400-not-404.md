@@ -1,6 +1,6 @@
 ---
 type: Decision
-resource: internal/handler/handler.go
+resource: ../../internal/handler/handler.go
 title: A missing foreign key answers 400 on create and 404 on a path id
 description: A create body naming an absent household or pickup is rejected by a DB-backed struct validator, so it is 400. The repository still maps the 23503 violation to ErrNotFound, which is 404, and only a row deleted between the two can reach it.
 tags: [validation, http-status, postgres, handler, repository]

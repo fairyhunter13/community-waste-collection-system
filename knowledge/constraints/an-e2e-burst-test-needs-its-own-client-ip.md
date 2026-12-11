@@ -1,6 +1,6 @@
 ---
 type: Constraint
-resource: internal/middleware/ratelimit.go
+resource: ../../internal/middleware/ratelimit.go
 title: An E2E test that sends a burst needs its own client IP
 description: The limiter buckets on c.RealIP(), and every E2E test shares 127.0.0.1. A test that spends the burst leaves the shared bucket empty, so an unrelated test that runs later fails with 429.
 tags: [ratelimit, e2e, middleware, test-isolation]

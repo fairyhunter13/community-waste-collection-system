@@ -1,6 +1,6 @@
 ---
 type: Policy
-resource: docs/architecture.md
+resource: ../../docs/architecture.md
 title: A document that restates something CI checks is deleted, not maintained
 description: Eight docs described one three-entity service. Four were derived from openapi.yaml, `make coverage` or the code itself, so they were removed rather than re-synced, and README fell from 812 lines to 334.
 tags: [documentation, ci, duplication]

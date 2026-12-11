@@ -1,5 +1,8 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: community-waste-collection-system knowledge
+description: Decisions, constraints and runbooks that explain why community-waste-collection-system is built the way it is.
+license: Apache-2.0
 ---
 
 # Subdirectories

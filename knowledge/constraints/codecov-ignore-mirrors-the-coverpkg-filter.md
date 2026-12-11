@@ -1,6 +1,6 @@
 ---
 type: Constraint
-resource: codecov.yml
+resource: ../../codecov.yml
 title: The codecov ignore list has to mirror the COVERPKG filter
 description: The Makefile drops internal/observability from -coverpkg, so no coverage data is produced for it at all. Removing it from codecov.yml does not measure it; it reports it as uncovered.
 tags: [coverage, codecov, makefile, ci]
