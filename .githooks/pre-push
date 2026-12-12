@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+OKF_VALIDATE="${OKF_VALIDATE:-$HOME/git/github.com/open-knowledge-format/open-knowledge-format/skills/okf-generate/scripts/validate.py}"
+if [ -d "$REPO_ROOT/knowledge" ]; then
+  if [ ! -f "$OKF_VALIDATE" ]; then
+    echo "[pre-push] ✗ OKF validator missing at $OKF_VALIDATE — knowledge/ cannot be checked"
+    echo "[pre-push]   git clone https://github.com/open-knowledge-format/open-knowledge-format ~/git/github.com/open-knowledge-format/open-knowledge-format"
+    exit 1
+  fi
+  if ! python3 "$OKF_VALIDATE" "$REPO_ROOT/knowledge" --strict; then
+    echo "[pre-push] ✗ knowledge/ fails OKF v0.3 validation — push blocked"
+    exit 1
+  fi
+fi
+
+exit 0
